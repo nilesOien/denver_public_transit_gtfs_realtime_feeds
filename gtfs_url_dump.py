@@ -10,35 +10,23 @@ parser = argparse.ArgumentParser(description='Dump realtime transport data from 
 parser.add_argument('--url', required=True, type=str, help='The RTD URL to dump.')
 args = parser.parse_args()
 
-# 1. Initialize a FeedMessage object
+# Initialize a FeedMessage object
 feed = gtfs_realtime_pb2.FeedMessage()
 
-# 2. Define the URL or local file path
-# Example URL for a live feed (replace with your source):
+# Get the URL from the --url option on the command line.
 url = args.url
-# Example for a local file:
-# file_path = 'your_local_file.pb'
 
-# 3. Fetch and parse the data
+# Fetch and parse the data
 try:
-    # --- For a URL (live data) ---
     response = requests.get(url, timeout=10)
     response.raise_for_status() # Raise an exception for bad status codes
     feed.ParseFromString(response.content)
 
-    # --- For a local file ---
-    # with open(file_path, 'rb') as f:
-    #     feed.ParseFromString(f.read())
-
 except requests.exceptions.RequestException as e:
     print(f"Error fetching data: {e}")
     exit()
-except IOError as e:
-    print(f"Error reading file: {e}")
-    exit()
 
-
-# 4. Iterate over the entities and print information
+# Iterate over the entities and print information
 print(f"There are {len(feed.entity)} entities in the feed {args.url}")
 
 for entity in feed.entity:
@@ -50,17 +38,19 @@ for entity in feed.entity:
         print(f"Route ID: {entity.trip_update.trip.route_id}")
         for stop_time_update in entity.trip_update.stop_time_update:
             print(f"  Stop ID: {stop_time_update.stop_id}, Arrival time (Unix): {stop_time_update.arrival.time}")
+    #    print(entity.trip_update)
 
     elif entity.HasField('vehicle'):
         print("\n--- Vehicle Position ---")
         print(f"Entity ID: {entity.id}")
         print(f"Latitude: {entity.vehicle.position.latitude}")
         print(f"Longitude: {entity.vehicle.position.longitude}")
+    #    print(entity.vehicle)
 
     elif entity.HasField('alert'):
         print("\n--- Service Alert ---")
         print(f"Entity ID: {entity.id}")
         # Process alert details as needed
         print(entity.alert.header_text.translation[0].text)
-
+    #    print(entity.alert)
 
