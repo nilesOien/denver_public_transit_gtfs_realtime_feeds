@@ -11,5 +11,5 @@ On Arch linux, to do those installs :
  $ sudo pacman -S python-protobuf
  $ sudo pacman -S uv
 ```
-The feed URLs are listed in the file feed_urls.txt
+The feed URLs are listed in the file feed_urls.txt and the script to run is Runner.sh
 
