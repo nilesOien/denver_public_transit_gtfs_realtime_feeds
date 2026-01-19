@@ -1,0 +1,27 @@
+#
+# List of dicts in JSON format that defines our stations.
+# Note that at some places where there are a cluster of stops
+# (like the various gates at downtown Boulder) the IDs of
+# every stop at the cluster appear in the list, so the
+# stops are amalgamated.
+#
+[{"stationDescription": "Downtown Boulder",
+  "stationIDs": ["10097", "19825", "26100", "18977", "26101", "26102"],
+  "stationLat": 40.017029,
+  "stationLon": -105.276519},
+ {"stationDescription": "Gunpark Dr and Lookout Rd, Boulder, CO 80301",
+  "stationIDs": ["35199"],
+  "stationLat": 40.072219,
+  "stationLon": -105.198346},
+ {"stationDescription": "Diagonal and 63rd heading South West",
+  "stationIDs": ["18010"],
+  "stationLat": 40.075106,
+  "stationLon": -105.207174},
+ {"stationDescription": "Spruce and 28th heading North",
+  "stationIDs": ["25325"],
+  "stationLat": 40.02385,
+  "stationLon": -105.258185},
+ {"stationDescription": "Canyon and 28th heading North",
+  "stationIDs": ["17989"],
+  "stationLat": 40.017919,
+  "stationLon": -105.258214}]
